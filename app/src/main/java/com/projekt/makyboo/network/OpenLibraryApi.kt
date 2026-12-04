@@ -1,7 +1,7 @@
 package com.projekt.makyboo.network
 
-import com.projekt.makyboo.network.model.OpenLibraryBook
-import com.projekt.makyboo.network.model.OpenLibraryResponse
+import com.projekt.makyboo.network.model.image.OpenLibraryBook
+import com.projekt.makyboo.network.model.image.OpenLibraryResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get

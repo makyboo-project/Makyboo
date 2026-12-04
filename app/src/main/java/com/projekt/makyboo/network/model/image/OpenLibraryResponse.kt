@@ -1,4 +1,4 @@
-package com.projekt.makyboo.network.model
+package com.projekt.makyboo.network.model.image
 
 import kotlinx.serialization.Serializable
 
