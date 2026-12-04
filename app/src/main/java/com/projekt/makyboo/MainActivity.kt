@@ -16,7 +16,5 @@ class MainActivity : ComponentActivity() {
                 AppNavigation()
             }
         }
-
     }
-
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Makyboo</string>
+    <string name="unknown_artist">Nieznany artysta</string>
+    <string name="no_description_available">Brak opisu</string>
+</resources>
