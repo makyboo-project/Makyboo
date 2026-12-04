@@ -1,7 +1,9 @@
 package com.projekt.makyboo.network.model.books
 
+import kotlinx.serialization.SerialName
+
 data class Formats(
-    val application/epub+zip: String,
+    @SerialName("application/epub+zip") val applicationEpubZip: String,
     val application/octet-stream: String,
     val application/rdf+xml: String,
     val application/x-mobipocket-ebook: String,
