@@ -46,6 +46,7 @@ room3 {
 }
 
 dependencies {
+    implementation("androidx.navigation:navigation-compose:2.8.4")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -83,4 +84,6 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+
 }
