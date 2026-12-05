@@ -41,7 +41,7 @@ fun SearchScreen(
         topBar = {
             TopAppBar(
                 title = { Text(text = stringResource(R.string.search)) },
-                actions = {
+                navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             contentDescription = null,
