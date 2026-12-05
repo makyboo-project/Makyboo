@@ -45,10 +45,20 @@ fun AppNavigation(modifier : Modifier = Modifier) {
         onBack = { navigateBack() },
         entryProvider = entryProvider {
             entry<Route.Home> {
-                HomeScreen()
+                HomeScreen(
+                    onItemClick = { id ->
+
+                    },
+                    onSearchClick = { query ->
+                        navigateTo(Route.Search(query))
+                    }
+                )
             }
-            entry<Route.Search> {
-                SearchScreen()
+            entry<Route.Search> { key ->
+                SearchScreen(
+                    query = key.query,
+                    onBack = ::navigateBack
+                )
             }
         }
     )
