@@ -1,5 +1,6 @@
 package com.projekt.makyboo.ui.home
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,12 +47,16 @@ import com.projekt.makyboo.network.model.books.BookResult
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel()
+    viewModel: HomeViewModel = viewModel(),
+    onSearchClick : (String) -> Unit,
+    onItemClick : (Int) -> Unit
 ) {
     val books by viewModel.books.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
 
     val state = rememberLazyListState()
+
+    val context = LocalContext.current
 
     Scaffold(
         modifier = modifier,
@@ -65,7 +71,14 @@ fun HomeScreen(
                 label = { Text("Szukaj książek lub autorów") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { viewModel.loadBooks() }),
+                keyboardActions = KeyboardActions(
+                    onSearch = {
+                        if (query.isNotBlank()) {
+                            onSearchClick(query)
+                        } else {
+                            Toast.makeText(context, "Musisz coś wpisać", Toast.LENGTH_SHORT).show()
+                        }
+                    }),
                 leadingIcon = {
                     Icon(
                         contentDescription = null,
@@ -95,7 +108,7 @@ fun HomeScreen(
             ) { book ->
                 BookItem(
                     item = book,
-                    onItemClick = {}
+                    onItemClick = onItemClick
                 )
             }
         }
@@ -106,7 +119,7 @@ fun HomeScreen(
 fun BookItem(
     modifier : Modifier = Modifier,
     item : BookResult,
-    onItemClick : () -> Unit
+    onItemClick : (Int) -> Unit
 ) {
     val unknownArtist = stringResource(R.string.unknown_artist)
 
@@ -123,7 +136,7 @@ fun BookItem(
         shape = RoundedCornerShape(12.dp),
         modifier = modifier
             .fillMaxWidth()
-            .clickable { onItemClick() }
+            .clickable { onItemClick(item.id ?: 0) }
     ) {
         Row(
             modifier = Modifier
