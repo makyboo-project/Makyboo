@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -51,7 +53,7 @@ fun HomeScreen(
     onSearchClick : (String) -> Unit,
     onItemClick : (Int) -> Unit
 ) {
-    val books by viewModel.books.collectAsStateWithLifecycle()
+    val uiState by viewModel.books.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
 
     val state = rememberLazyListState()
@@ -89,27 +91,47 @@ fun HomeScreen(
             )
         }
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = innerPadding.calculateTopPadding(),
-                    bottom = innerPadding.calculateBottomPadding()
-                ),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            state = state
-        ) {
-            items(
-                items = books,
-                key = { item -> item.id ?: 0 },
-                contentType = { "books_list" }
-            ) { book ->
-                BookItem(
-                    item = book,
-                    onItemClick = onItemClick
-                )
+        when {
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+            uiState.error != null -> {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(text = uiState.error ?: "")
+                }
+            }
+            else -> {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(
+                            start = 16.dp,
+                            end = 16.dp,
+                            top = innerPadding.calculateTopPadding(),
+                            bottom = innerPadding.calculateBottomPadding()
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    state = state
+                ) {
+                    items(
+                        items = uiState.books,
+                        key = { item -> item.id ?: 0 },
+                        contentType = { "books_list" }
+                    ) { book ->
+                        BookItem(
+                            item = book,
+                            onItemClick = onItemClick
+                        )
+                    }
+                }
             }
         }
     }
