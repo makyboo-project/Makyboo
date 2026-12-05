@@ -1,10 +1,13 @@
 package com.projekt.makyboo.ui.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.projekt.makyboo.network.BooksApi
 import com.projekt.makyboo.network.HttpNetworkFactory
 import com.projekt.makyboo.network.model.books.BookResult
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,6 +23,8 @@ class HomeViewModel : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
+    private var searchJob : Job? = null
+
     init {
         loadBooks()
     }
@@ -28,10 +33,13 @@ class HomeViewModel : ViewModel() {
         _query.value = newQuery
     }
 
-    fun loadBooks() {
-        viewModelScope.launch {
+    fun loadBooks(search : String = _query.value) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
             try {
-                _books.value = api.getBooks(search = _query.value)
+                _books.value = api.getBooks(search = search)
+            } catch (e : CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e.printStackTrace()
             }

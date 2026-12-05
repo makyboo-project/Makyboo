@@ -57,7 +57,8 @@ fun AppNavigation(modifier : Modifier = Modifier) {
             entry<Route.Search> { key ->
                 SearchScreen(
                     query = key.query,
-                    onBack = ::navigateBack
+                    onBack = ::navigateBack,
+                    onItemClick = { id -> }
                 )
             }
         }

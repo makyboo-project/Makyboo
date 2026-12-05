@@ -1,5 +1,6 @@
 package com.projekt.makyboo.ui.search
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -17,6 +19,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,19 +29,32 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.projekt.makyboo.R
+import com.projekt.makyboo.ui.home.BookItem
 import com.projekt.makyboo.ui.home.HomeViewModel
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SearchScreen(
     modifier: Modifier = Modifier,
     query : String,
-    onBack : () -> Unit
+    onBack : () -> Unit,
+    viewModel : HomeViewModel = viewModel(),
+    onItemClick : (Int) -> Unit
 ) {
-    var text by remember { mutableStateOf(query) }
+    var text by remember(query) { mutableStateOf(query) }
 
     val state = rememberLazyListState()
+
+    LaunchedEffect( text) {
+        delay(500.milliseconds)
+        viewModel.loadBooks(text)
+    }
+
+    val books by viewModel.books.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier,
@@ -66,12 +82,11 @@ fun SearchScreen(
                 onValueChange = { text = it },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .statusBarsPadding()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 label = { Text("Szukaj książek lub autorów") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = {  }),
+                keyboardActions = KeyboardActions(onSearch = { viewModel.loadBooks(text) }),
                 leadingIcon = {
                     Icon(
                         contentDescription = null,
@@ -81,9 +96,23 @@ fun SearchScreen(
                 }
             )
             LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                state = state
-            ) { }
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 10.dp),
+                state = state,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(
+                    items = books,
+                    key = { item -> item.id ?: 0 },
+                    contentType = { "books_list" }
+                ) { book ->
+                    BookItem(
+                        item = book,
+                        onItemClick = onItemClick
+                    )
+                }
+            }
         }
     }
 }
