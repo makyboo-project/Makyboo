@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
@@ -35,6 +37,8 @@ fun SearchScreen(
     onBack : () -> Unit
 ) {
     var text by remember { mutableStateOf(query) }
+
+    val state = rememberLazyListState()
 
     Scaffold(
         modifier = modifier,
@@ -76,6 +80,10 @@ fun SearchScreen(
                     )
                 }
             )
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                state = state
+            ) { }
         }
     }
 }
