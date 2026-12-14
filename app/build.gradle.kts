@@ -73,6 +73,7 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
+    implementation(libs.androidx.work.runtime)
 
     testImplementation(libs.junit)
 

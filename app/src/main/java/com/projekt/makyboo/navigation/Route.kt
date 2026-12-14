@@ -12,4 +12,7 @@ sealed interface Route : NavKey {
     @Serializable
     data class Search(val query : String) : Route
 
+    @Serializable
+    data object Onboarding : Route
+
 }

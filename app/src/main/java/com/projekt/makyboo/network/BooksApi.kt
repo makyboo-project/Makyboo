@@ -10,7 +10,6 @@ import io.ktor.client.request.parameter
 import io.ktor.client.statement.request
 
 class BooksApi(private val client: HttpClient) {
-
     suspend fun getBooks(page: Int = 1, search: String? = null): List<BookResult> {
         val response = client.get("https://gutendex.com/books/") {
             parameter("page", page)
