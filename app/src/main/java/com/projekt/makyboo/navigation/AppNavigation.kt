@@ -21,6 +21,7 @@ fun AppNavigation(modifier : Modifier = Modifier) {
                 polymorphic(NavKey::class) {
                     subclass(Route.Home::class)
                     subclass(Route.Search::class)
+                    subclass(Route.Detail::class)
                 }
             }
         },
@@ -59,6 +60,10 @@ fun AppNavigation(modifier : Modifier = Modifier) {
                     query = key.query,
                     onBack = ::navigateBack,
                     onItemClick = { id -> }
+                )
+            }
+            entry<Route.Detail> { key ->
+                DetailScreen(
                 )
             }
         }
