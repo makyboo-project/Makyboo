@@ -2,6 +2,7 @@ package com.projekt.makyboo
 
 import android.app.Application
 import android.util.Log
+import com.projekt.makyboo.data.import.CatalogImporter
 import kotlinx.coroutines.launch
 
 class MakybooApp : Application() {
@@ -13,11 +14,20 @@ class MakybooApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.applicationScope.launch {
+            val start = System.currentTimeMillis()
             try {
-                val count = container.database.bookDao().count()
-                Log.i(TAG, "books=$count")
+                val before = container.database.bookDao().count()
+                Log.i(TAG, "books before=$before")
+
+                CatalogImporter(this@MakybooApp, container.database)
+                    .import(limit = 100) { done, total ->
+                        if (done % 500 == 0) Log.i(TAG, "import $done/$total")
+                    }
+
+                val after = container.database.bookDao().count()
+                Log.i(TAG, "books after=$after in ${System.currentTimeMillis() - start}")
             } catch (e : Exception) {
-                Log.e(TAG, "Failed to open database", e)
+                Log.e(TAG, "import failed", e)
             }
         }
     }
