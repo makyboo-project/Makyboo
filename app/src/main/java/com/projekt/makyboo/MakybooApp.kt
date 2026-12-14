@@ -16,13 +16,5 @@ class MakybooApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         ImportNotifications.createChannel(this)
-
-        if (!container.importManager.isImported) {
-            container.importManager.start(ImportTier.SMALL)
-        }
-    }
-
-    private companion object {
-        const val TAG = "MakybooDB"
     }
 }

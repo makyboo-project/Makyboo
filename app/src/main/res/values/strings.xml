@@ -11,4 +11,16 @@
     <string name="import_done_title">Catalog ready</string>
     <string name="import_done_text">%1$d books available offline</string>
     <string name="import_failed_title">Catalog import failed</string>
+    <string name="onboarding_subtitle">Project Gutenberg catalog, available offline</string>
+    <string name="onboarding_tier_small">Most popular</string>
+    <string name="onboarding_tier_medium">Bigger selection</string>
+    <string name="onboarding_tier_full">Whole catalog</string>
+    <string name="onboarding_tier_count">%1$s books</string>
+    <string name="onboarding_start">Start import</string>
+    <string name="onboarding_retry">Try again</string>
+    <string name="onboarding_preparing">Preparing…</string>
+    <string name="onboarding_working">Importing %1$d of %2$d books</string>
+    <string name="onboarding_done">Ready — %1$d books</string>
+    <string name="onboarding_failed">Import failed. Check free storage and try again.</string>
+    <string name="onboarding_hint">The catalog stays on the device. No internet needed.</string>
 </resources>
