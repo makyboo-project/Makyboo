@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Makyboo"
 include(":app")
+include(":server")
