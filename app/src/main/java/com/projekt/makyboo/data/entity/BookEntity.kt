@@ -11,7 +11,7 @@ import androidx.room3.PrimaryKey
 )
 data class BookEntity(
     @PrimaryKey
-    @ColumnInfo("gutenberg_ig") val gutenbergId : Int,
+    @ColumnInfo("gutenberg_id") val gutenbergId : Int,
     @ColumnInfo("title") val title : String?,
     @ColumnInfo("download_count") val downloadCount : Int?,
     @ColumnInfo("copyright") val copyright : Boolean?,

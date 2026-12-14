@@ -21,7 +21,8 @@ import androidx.room3.Index
             parentColumns = ["id"],
             childColumns = ["person_id"]
         )
-    ]
+    ],
+    primaryKeys = ["book_id", "person_id"]
 )
 data class BookEditorEntity(
     @ColumnInfo("book_id")
