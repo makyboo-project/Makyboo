@@ -3,4 +3,12 @@
     <string name="unknown_artist">Unknown Artist</string>
     <string name="no_description_available">No description available</string>
     <string name="search">Search</string>
+    <string name="import_channel_name">Catalog import</string>
+    <string name="import_channel_description">Progress of the offline catalog import</string>
+    <string name="import_title">Importing catalog</string>
+    <string name="import_starting">Preparing…</string>
+    <string name="import_progress">%1$d of %2$d books</string>
+    <string name="import_done_title">Catalog ready</string>
+    <string name="import_done_text">%1$d books available offline</string>
+    <string name="import_failed_title">Catalog import failed</string>
 </resources>

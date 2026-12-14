@@ -4,4 +4,12 @@
     <string name="unknown_artist">Nieznany artysta</string>
     <string name="no_description_available">Brak opisu</string>
     <string name="search">Szukaj</string>
+    <string name="import_channel_name">Import katalogu</string>
+    <string name="import_channel_description">Postęp importu katalogu offline</string>
+    <string name="import_title">Importowanie katalogu</string>
+    <string name="import_starting">Przygotowywanie…</string>
+    <string name="import_progress">%1$d z %2$d książek</string>
+    <string name="import_done_title">Katalog gotowy</string>
+    <string name="import_done_text">%1$d książek dostępnych offline</string>
+    <string name="import_failed_title">Import katalogu nie powiódł się</string>
 </resources>

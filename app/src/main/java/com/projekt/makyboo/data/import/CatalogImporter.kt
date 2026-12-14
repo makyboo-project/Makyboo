@@ -12,6 +12,8 @@ import com.projekt.makyboo.data.entity.BookSubjectEntity
 import com.projekt.makyboo.data.entity.BookSummaryEntity
 import com.projekt.makyboo.data.entity.BookTranslatorEntity
 import com.projekt.makyboo.data.entity.PersonEntity
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.json.Json
 import java.io.BufferedReader
 import java.util.zip.GZIPInputStream
@@ -24,7 +26,7 @@ class CatalogImporter(
 
     suspend fun import(
         limit : Int = 0,
-        onProgress : (done : Int, total : Int) -> Unit = { _, _ -> }
+        onProgress : suspend (done : Int, total : Int) -> Unit = { _, _ -> }
     ) {
         var done = 0
         val total = if (limit > 0) limit else countLines()
@@ -32,6 +34,7 @@ class CatalogImporter(
 
         openCatalog().use { reader ->
             while (true) {
+                currentCoroutineContext().ensureActive()
                 val line = reader.readLine() ?: break
                 if (line.isBlank()) continue
 
@@ -174,7 +177,7 @@ class CatalogImporter(
     }
 
     private companion object {
-        const val ASSET_NAME = "catalog.jsonl.gz"
+        const val ASSET_NAME = "catalog.jsonl.gzip"
         const val BATCH_SIZE = 500
         const val BUFFER_SIZE = 1 shl 16
     }
