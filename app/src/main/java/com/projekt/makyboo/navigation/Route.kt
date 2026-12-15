@@ -12,4 +12,13 @@ sealed interface Route : NavKey {
     @Serializable
     data class Search(val query : String) : Route
 
+    @Serializable
+    data class BookDetails(val bookId: Int) : Route
+
+    @Serializable
+    data class ReadingTracker(val bookId: Int, val bookTitle: String) : Route
+
+    @Serializable
+    data object SavedBooks : Route
+
 }
