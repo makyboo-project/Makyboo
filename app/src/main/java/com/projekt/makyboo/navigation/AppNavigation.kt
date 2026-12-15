@@ -12,6 +12,7 @@ import com.projekt.makyboo.MakybooApp
 import com.projekt.makyboo.ui.home.HomeScreen
 import com.projekt.makyboo.ui.onboarding.OnboardingScreen
 import com.projekt.makyboo.ui.search.SearchScreen
+import com.projekt.makyboo.ui.tracker.ReadingTrackerScreen
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
@@ -29,6 +30,9 @@ fun AppNavigation(modifier : Modifier = Modifier) {
                     subclass(Route.Onboarding::class)
                     subclass(Route.Home::class)
                     subclass(Route.Search::class)
+                    subclass(Route.BookDetails::class)
+                    subclass(Route.ReadingTracker::class)
+                    subclass(Route.SavedBooks::class)
                 }
             }
         },
@@ -62,7 +66,7 @@ fun AppNavigation(modifier : Modifier = Modifier) {
             entry<Route.Home> {
                 HomeScreen(
                     onItemClick = { id ->
-
+                        navigateTo(Route.BookDetails(id))
                     },
                     onSearchClick = { query ->
                         navigateTo(Route.Search(query))
@@ -73,7 +77,36 @@ fun AppNavigation(modifier : Modifier = Modifier) {
                 SearchScreen(
                     query = key.query,
                     onBack = ::navigateBack,
-                    onItemClick = { id -> }
+                    onItemClick = { id ->
+                        navigateTo(Route.BookDetails(id))
+                    }
+                )
+            }
+            entry<Route.BookDetails> { key ->
+                BookDetailsScreen(
+                    bookId = key.bookId,
+                    onBack = ::navigateBack,
+                    onOpenTracker = { id, title ->
+                        navigateTo(Route.ReadingTracker(id, title))
+                    },
+                    onOpenSavedBooks = {
+                        navigateTo(Route.SavedBooks)
+                    }
+                )
+            }
+            entry<Route.ReadingTracker> { key ->
+                ReadingTrackerScreen(
+                    bookId = key.bookId,
+                    bookTitle = key.bookTitle,
+                    onBack = ::navigateBack
+                )
+            }
+            entry<Route.SavedBooks> {
+                SavedBooksScreen(
+                    onBack = ::navigateBack,
+                    onItemClick = { id ->
+                        navigateTo(Route.BookDetails(id))
+                    }
                 )
             }
         }

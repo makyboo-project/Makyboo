@@ -18,4 +18,10 @@ class BooksApi(private val client: HttpClient) {
         Log.d("BooksApi", "${response.request.call}")
         return response.body<Books>().results
     }
+
+    suspend fun getBookById(id: Int): BookResult {
+        val response = client.get("https://gutendex.com/books/$id/")
+        Log.d("BooksApi", "${response.request.call}")
+        return response.body<BookResult>()
+    }
 }
