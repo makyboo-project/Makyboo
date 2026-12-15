@@ -9,8 +9,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.projekt.makyboo.MakybooApp
+import com.projekt.makyboo.ui.details.BookDetailsScreen
 import com.projekt.makyboo.ui.home.HomeScreen
 import com.projekt.makyboo.ui.onboarding.OnboardingScreen
+import com.projekt.makyboo.ui.saved.SavedBooksScreen
 import com.projekt.makyboo.ui.search.SearchScreen
 import com.projekt.makyboo.ui.tracker.ReadingTrackerScreen
 import kotlinx.serialization.modules.SerializersModule
