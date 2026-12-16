@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -32,7 +31,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -58,11 +56,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.projekt.makyboo.R
-import com.projekt.makyboo.network.model.books.BookResult
-import com.projekt.makyboo.ui.home.BookItem
 import com.projekt.makyboo.ui.home.HomeViewModel
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -82,7 +77,7 @@ fun SearchScreen(
         viewModel.loadBooks(text)
     }
 
-    val uiState by viewModel.books.collectAsStateWithLifecycle()
+    //val uiState by viewModel.books.collectAsStateWithLifecycle()
 
     Box(
         modifier = modifier
@@ -109,20 +104,12 @@ fun SearchScreen(
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                when {
-                    uiState.isLoading && uiState.books.isEmpty() -> SearchLoadingState()
-
-                    uiState.error != null -> SearchErrorState(
-                        message = uiState.error.orEmpty(),
-                    )
-
-                    else -> SearchBookList(
-                        books = uiState.books,
-                        isLoading = uiState.isLoading,
-                        onItemClick = onItemClick,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
+                SearchBookList(
+                    //books = uiState.books,
+                    //isLoading = uiState.isLoading,
+                    onItemClick = onItemClick,
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
         }
     }
@@ -201,8 +188,8 @@ private fun SearchHeader(
 
 @Composable
 private fun SearchBookList(
-    books: List<BookResult>,
-    isLoading: Boolean,
+    //books: List<BookResult>,
+    //isLoading: Boolean,
     onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -217,24 +204,16 @@ private fun SearchBookList(
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (isLoading) {
-            item(key = "refresh_indicator") {
-                LinearWavyProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-
-        items(
-            items = books,
-            key = { item -> item.id ?: 0 },
-            contentType = { "books_list" },
-        ) { book ->
-            BookItem(
-                item = book,
-                onItemClick = onItemClick,
-            )
-        }
+//        items(
+//            items = books,
+//            key = { item -> item.id ?: 0 },
+//            contentType = { "books_list" },
+//        ) { book ->
+//            BookItem(
+//                item = book,
+//                onItemClick = onItemClick,
+//            )
+//        }
     }
 }
 

@@ -1,9 +1,9 @@
-package com.projekt.makyboo.database
+package com.projekt.makyboo.data.entity
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
-@Entity(tableName = "saved_books")
+@Entity(tableName = "saved_books_table")
 data class SavedBookEntity(
     @PrimaryKey val id: Int,
     val title: String,

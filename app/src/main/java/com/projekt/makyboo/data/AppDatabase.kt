@@ -14,9 +14,10 @@ import com.projekt.makyboo.data.entity.BookSubjectEntity
 import com.projekt.makyboo.data.entity.BookSummaryEntity
 import com.projekt.makyboo.data.entity.BookTranslatorEntity
 import com.projekt.makyboo.data.entity.PersonEntity
+import com.projekt.makyboo.data.entity.SavedBookEntity
 
 @Database(
-    version = 1,
+    version = 2,
     entities = [
         BookAuthorEntity::class,
         BookEntity::class,
@@ -27,7 +28,8 @@ import com.projekt.makyboo.data.entity.PersonEntity
         BookEditorEntity::class,
         BookTranslatorEntity::class,
         BookSubjectEntity::class,
-        BookShelfEntity::class
+        BookShelfEntity::class,
+        SavedBookEntity::class
     ],
     exportSchema = true
 )

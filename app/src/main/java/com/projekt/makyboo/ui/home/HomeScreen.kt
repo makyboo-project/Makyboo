@@ -65,7 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.projekt.makyboo.R
-import com.projekt.makyboo.network.model.books.BookResult
+import com.projekt.makyboo.data.model.BookListItem
 
 @Composable
 fun HomeScreen(
@@ -74,7 +74,7 @@ fun HomeScreen(
     onSearchClick: (String) -> Unit,
     onItemClick: (Int) -> Unit,
 ) {
-    val uiState by viewModel.books.collectAsStateWithLifecycle()
+    val books by viewModel.books.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
@@ -108,20 +108,11 @@ fun HomeScreen(
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                when {
-                    uiState.isLoading && uiState.books.isEmpty() -> LoadingState()
-
-                    uiState.error != null -> ErrorState(
-                        message = uiState.error.orEmpty(),
-                    )
-
-                    else -> BookList(
-                        books = uiState.books,
-                        isLoading = uiState.isLoading,
-                        onItemClick = onItemClick,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
+                BookList(
+                    books = books,
+                    onItemClick = onItemClick,
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
         }
     }
@@ -184,39 +175,43 @@ private fun HomeHeader(
 
 @Composable
 private fun BookList(
-    books: List<BookResult>,
-    isLoading: Boolean,
+    books: List<BookListItem>?,
     onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
-        modifier = modifier,
-        state = rememberLazyListState(),
-        contentPadding = PaddingValues(
-            start = 20.dp,
-            top = 4.dp,
-            end = 20.dp,
-            bottom = 24.dp,
-        ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (isLoading) {
-            item(key = "refresh_indicator") {
-                LinearWavyProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+    when {
+        books == null -> {
+            LoadingState(modifier = modifier)
         }
-
-        items(
-            items = books,
-            key = { item -> item.id ?: 0 },
-            contentType = { "books_list" },
-        ) { book ->
-            BookItem(
-                item = book,
-                onItemClick = onItemClick,
+        books.isEmpty() -> {
+            ErrorState(
+                message = "Brak książek w katalogu",
+                modifier = modifier,
             )
+        }
+        else -> {
+            LazyColumn(
+                modifier = modifier,
+                state = rememberLazyListState(),
+                contentPadding = PaddingValues(
+                    start = 20.dp,
+                    top = 4.dp,
+                    end = 20.dp,
+                    bottom = 24.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                items(
+                    items = books,
+                    key = { item -> item.id ?: 0 },
+                    contentType = { "books_list" },
+                ) { book ->
+                    BookItem(
+                        item = book,
+                        onItemClick = onItemClick,
+                    )
+                }
+            }
         }
     }
 }
@@ -262,11 +257,11 @@ private fun ErrorState(
 @Composable
 fun BookItem(
     modifier: Modifier = Modifier,
-    item: BookResult,
+    item: BookListItem,
     onItemClick: (Int) -> Unit,
 ) {
     val unknownArtist = stringResource(R.string.unknown_artist)
-    val authors = formatAuthors(item, unknownArtist)
+    val authors = item.authors
 
     Card(
         onClick = { onItemClick(item.id ?: 0) },
@@ -286,7 +281,7 @@ fun BookItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BookCover(
-                coverUrl = item.formats?.imageJpeg,
+                coverUrl = item.coverUrl,
                 modifier = Modifier.size(width = 64.dp, height = 96.dp),
             )
 
@@ -301,13 +296,15 @@ fun BookItem(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    text = authors,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                authors?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
 
                 val downloads = item.downloadCount ?: 0
                 if (downloads > 0) {
@@ -373,21 +370,6 @@ fun formatCount(count: Int): String = when {
     count >= 1_000 -> "%.1f tys".format(count / 1_000.0)
     else -> count.toString()
 }
-
-private fun formatAuthors(item: BookResult, unknownArtist: String): String =
-    item.authors.joinToString(", ") { author ->
-        val rawName = author.name ?: unknownArtist
-        val name = rawName.split(", ").reversed().joinToString(" ")
-
-        when {
-            author.birthYear != null && author.deathYear != null ->
-                "$name (${author.birthYear}–${author.deathYear})"
-
-            author.birthYear != null -> "$name (${author.birthYear}–)"
-            author.deathYear != null -> "$name (–${author.deathYear})"
-            else -> name
-        }
-    }.ifBlank { unknownArtist }
 
 @Composable
 private fun HomeBackground(modifier: Modifier = Modifier) {

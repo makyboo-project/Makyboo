@@ -22,8 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,10 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.SubcomposeAsyncImage
-import com.projekt.makyboo.database.MakybooDatabase
-import com.projekt.makyboo.database.SavedBookEntity
+import com.projekt.makyboo.data.entity.SavedBookEntity
 import com.projekt.makyboo.ui.home.DownloadCount
 import com.projekt.makyboo.ui.home.formatCount
 import kotlinx.coroutines.launch
@@ -49,15 +45,15 @@ fun SavedBooksScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val dao = remember { MakybooDatabase.getInstance(context).savedBookDao() }
-    val savedBooks by dao.getAllSavedBooks().collectAsStateWithLifecycle(initialValue = emptyList())
+    //val dao = remember { MakybooDatabase.getInstance(context).savedBookDao() }
+    //val savedBooks by dao.getAllSavedBooks().collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()
 
     Scaffold(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Zapisane książki (${savedBooks.size})") },
+                title = { /*Text("Zapisane książki (${savedBooks.size})")*/ },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Text(text = "←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
@@ -66,44 +62,44 @@ fun SavedBooksScreen(
             )
         }
     ) { innerPadding ->
-        if (savedBooks.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(24.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Brak zapisanych książek w bazie danych.\nWejdź w dowolną książkę i kliknij „Zapisz książkę”.",
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(
-                    items = savedBooks,
-                    key = { it.id }
-                ) { book ->
-                    SavedBookCard(
-                        book = book,
-                        onClick = { onItemClick(book.id) },
-                        onDelete = {
-                            scope.launch {
-                                dao.deleteBookById(book.id)
-                            }
-                        }
-                    )
-                }
-            }
-        }
+//        if (savedBooks.isEmpty()) {
+//            Box(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(innerPadding)
+//                    .padding(24.dp),
+//                contentAlignment = Alignment.Center
+//            ) {
+//                Text(
+//                    text = "Brak zapisanych książek w bazie danych.\nWejdź w dowolną książkę i kliknij „Zapisz książkę”.",
+//                    fontSize = 14.sp,
+//                    color = MaterialTheme.colorScheme.onSurfaceVariant
+//                )
+//            }
+//        } else {
+//            LazyColumn(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(innerPadding)
+//                    .padding(horizontal = 16.dp, vertical = 8.dp),
+//                verticalArrangement = Arrangement.spacedBy(10.dp)
+//            ) {
+//                items(
+//                    items = savedBooks,
+//                    key = { it.id }
+//                ) { book ->
+//                    SavedBookCard(
+//                        book = book,
+//                        onClick = { onItemClick(book.id) },
+//                        onDelete = {
+//                            scope.launch {
+//                                dao.deleteBookById(book.id)
+//                            }
+//                        }
+//                    )
+//                }
+//            }
+//        }
     }
 }
 
