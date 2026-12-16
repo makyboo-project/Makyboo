@@ -4,6 +4,7 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
 import com.projekt.makyboo.data.entity.SavedBookEntity
 import com.projekt.makyboo.data.model.BookListItem
 import com.projekt.makyboo.data.model.BookWithDetails
@@ -27,6 +28,7 @@ interface BookDao {
     @Query("DELETE FROM saved_books_table WHERE id = :bookId")
     suspend fun deleteBookById(bookId: Int)
 
+    @Transaction
     @Query("SELECT * FROM book_table ORDER BY COALESCE(download_count, 0) DESC")
     fun getBooks() : Flow<List<BookWithDetails>>
 }
