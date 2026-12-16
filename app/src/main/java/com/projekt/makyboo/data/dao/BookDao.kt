@@ -6,6 +6,7 @@ import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import com.projekt.makyboo.data.entity.SavedBookEntity
 import com.projekt.makyboo.data.model.BookListItem
+import com.projekt.makyboo.data.model.BookWithDetails
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -26,24 +27,6 @@ interface BookDao {
     @Query("DELETE FROM saved_books_table WHERE id = :bookId")
     suspend fun deleteBookById(bookId: Int)
 
-    @Query("""
-        SELECT b.gutenberg_id AS id,
-           b.title AS title,
-           (
-               SELECT GROUP_CONCAT(p.name, ', ')
-               FROM book_author_table ba
-               JOIN person_table p ON p.id = ba.person_id
-               WHERE ba.book_id = b.gutenberg_id
-           ) AS authors,
-           (
-               SELECT f.url
-               FROM book_format_entity f
-               WHERE f.book_id = b.gutenberg_id AND f.mime_type = 'image/jpeg'
-               LIMIT 1
-           ) AS coverUrl,
-           b.download_count AS downloadCount
-        FROM book_table b
-        ORDER BY COALESCE(b.download_count, 0) DESC
-    """)
-    fun getBooks() : Flow<List<BookListItem>>
+    @Query("SELECT * FROM book_table ORDER BY COALESCE(download_count, 0) DESC")
+    fun getBooks() : Flow<List<BookWithDetails>>
 }
