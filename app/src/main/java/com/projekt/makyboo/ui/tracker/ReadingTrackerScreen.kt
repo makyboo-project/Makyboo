@@ -36,11 +36,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.projekt.makyboo.R
 import com.projekt.makyboo.tracker.ReadingTrackerStorage
 import java.time.LocalDate
 import java.time.YearMonth
@@ -74,7 +76,7 @@ fun ReadingTrackerScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Tracker czytania", fontSize = 18.sp)
+                        Text(text =  stringResource(R.string.reading_tracker), fontSize = 18.sp)
                         Text(
                             text = bookTitle,
                             fontSize = 12.sp,
@@ -106,12 +108,12 @@ fun ReadingTrackerScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 StatCard(
-                    title = "Łącznie dni",
+                    title = stringResource(R.string.days_total),
                     value = "${readDays.size}",
                     modifier = Modifier.weight(1f)
                 )
                 StatCard(
-                    title = "Aktualna seria",
+                    title = stringResource(R.string.current_streak),
                     value = "$streak dni",
                     modifier = Modifier.weight(1f)
                 )
@@ -124,7 +126,7 @@ fun ReadingTrackerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("✓ Dzisiejsze czytanie zaznaczone (kliknij, aby cofnąć)")
+                    Text(stringResource(R.string.daily_reading_marked))
                 }
             } else {
                 Button(
@@ -132,7 +134,7 @@ fun ReadingTrackerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Zaznacz dzisiejsze czytanie")
+                    Text(stringResource(R.string.daily_reading_mark))
                 }
             }
 
@@ -243,7 +245,7 @@ fun ReadingTrackerScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Kliknij dowolny dzień w kalendarzu, aby oznaczyć lub odznaczyć czytanie.",
+                        text = stringResource(R.string.calendar_mark),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -255,7 +257,7 @@ fun ReadingTrackerScreen(
                 val sortedDates = readDays.sortedDescending()
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Ostatnie sesje czytania:",
+                        text = stringResource(R.string.last_session),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold
                     )

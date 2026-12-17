@@ -44,5 +44,10 @@
     <string name="no_books_in_catalogue">Brak książek w katalogu</string>
     <string name="no_books_in_database">Brak książek w bazie danych</string>
     <string name="delete">Usuń</string>
-
+    <string name="days_total">Dni łącznie</string>
+    <string name="current_streak">Akutalna seria</string>
+    <string name="daily_reading_marked">Zaznaczono dzisiejsze czytanie</string>
+    <string name="daily_reading_mark">Zaznacz dzisiejsze czytanie</string>
+    <string name="calendar_mark">Kliknij w dowolny dzień by zaznaczyć/odznaczyć czytanie</string>
+    <string name="last_session">Ostatnia sesja czytania</string>
 </resources>

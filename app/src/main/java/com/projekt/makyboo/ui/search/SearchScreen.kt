@@ -162,7 +162,7 @@ private fun SearchHeader(
             value = text,
             onValueChange = onTextChange,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Szukaj książek lub autorów") },
+            placeholder = { Text(stringResource(R.string.book_autors_search)) },
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
             colors = OutlinedTextFieldDefaults.colors(

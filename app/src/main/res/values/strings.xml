@@ -43,4 +43,10 @@
     <string name="no_books_in_catalogue">No books in catalogue</string>
     <string name="no_books_in_database">No books in database</string>
     <string name="delete">Delete</string>
+    <string name="days_total">Total days</string>
+    <string name="current_streak">Current streak</string>
+    <string name="daily_reading_marked">Daily reading marked</string>
+    <string name="daily_reading_mark">Mark daily reading</string>
+    <string name="calendar_mark">Click any day is the calendar to select/unselect the reading</string>
+    <string name="last_session">Last reading session</string>
 </resources>
