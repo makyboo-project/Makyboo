@@ -29,6 +29,17 @@ interface BookDao {
     suspend fun deleteBookById(bookId: Int)
 
     @Transaction
-    @Query("SELECT * FROM book_table ORDER BY COALESCE(download_count, 0) DESC")
-    fun getBooks() : Flow<List<BookWithDetails>>
+    @Query("""
+        SELECT b.* FROM book_table b
+        WHERE :query=''
+        OR b.title LIKE '%'||:query||'%'
+        OR EXISTS (
+            SELECT 1 FROM book_author_table ba JOIN person_table p ON p.id=ba.person_id
+            WHERE ba.book_id=b.gutenberg_id AND p.name LIKE '%'||:query||'%'
+        )
+        ORDER BY COALESCE(
+        b.download_count,0
+        )
+    """)
+    fun getBooks(query: String) : Flow<List<BookWithDetails>>
 }

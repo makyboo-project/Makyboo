@@ -77,7 +77,6 @@ fun SearchScreen(
     var text by remember(query) { mutableStateOf(query) }
 
     LaunchedEffect(text) {
-        delay(500.milliseconds)
         viewModel.onQueryChange(text)
     }
 

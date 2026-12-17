@@ -26,7 +26,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
-    val books : StateFlow<List<BookListItem>?> = bookDao.getBooks()
+    val books : StateFlow<List<BookListItem>?> = bookDao.getBooks("")
         .map { rows -> rows.map { it.toBookListItem() } }
         .stateIn(
             scope = viewModelScope,
