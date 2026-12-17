@@ -119,7 +119,7 @@ fun OnboardingScreen(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "Makyboo",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineLarge,
                             fontWeight = FontWeight.Bold,
                         )

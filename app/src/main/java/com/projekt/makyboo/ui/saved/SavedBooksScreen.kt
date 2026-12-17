@@ -27,11 +27,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
+import com.projekt.makyboo.R
 import com.projekt.makyboo.data.entity.SavedBookEntity
 import com.projekt.makyboo.ui.home.DownloadCount
 import com.projekt.makyboo.ui.home.formatCount
@@ -161,7 +163,7 @@ private fun SavedBookCard(
                     modifier = Modifier.align(Alignment.End)
                 ) {
                     Text(
-                        text = "Usuń",
+                        text = stringResource(R.string.delete),
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 12.sp
                     )

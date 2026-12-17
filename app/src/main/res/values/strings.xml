@@ -41,4 +41,6 @@
     <string name="must_write">You must write something</string>
     <string name="book_autors_search">Look for books or authors</string>
     <string name="no_books_in_catalogue">No books in catalogue</string>
+    <string name="no_books_in_database">No books in database</string>
+    <string name="delete">Delete</string>
 </resources>
