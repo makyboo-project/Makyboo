@@ -24,4 +24,19 @@
     <string name="onboarding_done">Gotowe — %1$d książek</string>
     <string name="onboarding_failed">Import nie powiódł się. Sprawdź wolne miejsce i spróbuj ponownie.</string>
     <string name="onboarding_hint">Katalog zostaje na urządzeniu. Internet nie jest potrzebny.</string>
+    <string name="book_details">Szczegóły Ksiązki</string>
+    <string name="book_saved">Zapisane Ksiązki</string>
+    <string name="book_no_title">Brak Tytułu</string>
+    <string name="language">Język</string>
+    <string name="database_saved">Zapisano w bazie danych</string>
+    <string name="database_saved_book">Zapisz ksiązke w bazie danych</string>
+    <string name="reading_tracker">Tracker czytania</string>
+    <string name="days_with_book">Dni z książką</string>
+    <string name="read_today">Przeczytane dzisiaj</string>
+    <string name="mark_today_reading">Zaznacz dzisiejsze czytanie</string>
+    <string name="book">Książka</string>
+    <string name="open_calendar">Otwórz kalendarz</string>
+    <string name="description">Opis</string>
+    <string name="theme">Tematyka</string>
+    <string name="category">Kategorie</string>
 </resources>

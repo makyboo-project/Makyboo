@@ -76,7 +76,6 @@ fun BookDetailsScreen(
     //val dao = remember { MakybooDatabase.getInstance(context).savedBookDao() }
     //val isBookSaved by dao.isBookSaved(bookId).collectAsStateWithLifecycle(initialValue = false)
 
-    //tracker czytania
     val storage = remember { ReadingTrackerStorage(context) }
     var readDays by remember(bookId) { mutableStateOf(storage.getReadDays(bookId)) }
 
@@ -100,7 +99,7 @@ fun BookDetailsScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text("Szczegóły książki") },
+                title = { Text(stringResource(R.string.book_details)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Text(
@@ -112,7 +111,7 @@ fun BookDetailsScreen(
                 },
                 actions = {
                     TextButton(onClick = onOpenSavedBooks) {
-                        Text("Zapisane", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.book_saved), fontWeight = FontWeight.SemiBold)
                     }
                 }
             )
@@ -147,7 +146,6 @@ fun BookDetailsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            //gora      okadka tytul autor pobrania
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -206,7 +204,7 @@ fun BookDetailsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("★ Zapisano w bazie (kliknij, aby usunąć)")
+                    Text(stringResource(R.string.database_saved))
                 }
             } else {
                 Button(
@@ -228,11 +226,10 @@ fun BookDetailsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Zapisz książkę w bazie")
+                    Text(stringResource(R.string.database_saved_book))
                 }
             }
 
-            //tracker czytania
             Card(
                 shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(
@@ -250,12 +247,12 @@ fun BookDetailsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Tracker czytania",
+                            text = stringResource(R.string.reading_tracker),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "Dni z książką: ${readDays.size}",
+                            text = "${stringResource(R.string.days_with_book)}: ${readDays.size}",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.primary
@@ -268,7 +265,7 @@ fun BookDetailsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Text("✓ Przeczytane dzisiaj")
+                            Text(stringResource(R.string.read_today))
                         }
                     } else {
                         Button(
@@ -276,7 +273,7 @@ fun BookDetailsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Text("Zaznacz dzisiejsze czytanie")
+                            Text(stringResource(R.string.mark_today_reading))
                         }
                     }
 
@@ -292,10 +289,9 @@ fun BookDetailsScreen(
 
             HorizontalDivider()
 
-            //opis
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Opis",
+                    text = stringResource(R.string.description),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold
                 )

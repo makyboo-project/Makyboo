@@ -23,4 +23,19 @@
     <string name="onboarding_done">Ready — %1$d books</string>
     <string name="onboarding_failed">Import failed. Check free storage and try again.</string>
     <string name="onboarding_hint">The catalog stays on the device. No internet needed.</string>
+    <string name="book_details">Book Details</string>
+    <string name="book_saved">Saved Books</string>
+    <string name="book_no_title">No title</string>
+    <string name="language">Language</string>
+    <string name="database_saved">Saved in database</string>
+    <string name="database_saved_book">Save book in database</string>
+    <string name="reading_tracker">Reading tracker</string>
+    <string name="days_with_book">Days with book</string>
+    <string name="read_today">Read today</string>
+    <string name="mark_today_reading">Mark today reading</string>
+    <string name="book">Book</string>
+    <string name="open_calendar">Open calendar</string>
+    <string name="description">Description</string>
+    <string name="theme">Theme</string>
+    <string name="category">Category</string>
 </resources>
