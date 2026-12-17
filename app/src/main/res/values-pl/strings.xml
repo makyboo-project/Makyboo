@@ -50,4 +50,5 @@
     <string name="daily_reading_mark">Zaznacz dzisiejsze czytanie</string>
     <string name="calendar_mark">Kliknij w dowolny dzień by zaznaczyć/odznaczyć czytanie</string>
     <string name="last_session">Ostatnia sesja czytania</string>
+    <string name="result_not_found">Nie znaleziono wyniku</string>
 </resources>

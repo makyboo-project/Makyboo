@@ -49,4 +49,5 @@
     <string name="daily_reading_mark">Mark daily reading</string>
     <string name="calendar_mark">Click any day is the calendar to select/unselect the reading</string>
     <string name="last_session">Last reading session</string>
+    <string name="result_not_found">Result not found</string>
 </resources>

@@ -195,29 +195,43 @@ private fun SearchBookList(
     onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
-        modifier = modifier,
-        state = rememberLazyListState(),
-        contentPadding = PaddingValues(
-            start = 20.dp,
-            top = 4.dp,
-            end = 20.dp,
-            bottom = 24.dp,
-        ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        items(
-            items = books,
-            key = { item -> item.id ?: 0 },
-            contentType = { "books_list" },
-        ) { book ->
-            BookItem(
-                item = book,
-                onItemClick = onItemClick,
-            )
+    when {
+        books == null ->{
+            SearchLoadingState(modifier = modifier)
+        }
+         books.isEmpty() ->{
+             SearchErrorState(
+                 message = stringResource(R.string.result_not_found),
+                 modifier = modifier
+             )
+         }
+        else ->{
+            LazyColumn(
+                modifier = modifier,
+                state = rememberLazyListState(),
+                contentPadding = PaddingValues(
+                    start = 20.dp,
+                    top = 4.dp,
+                    end = 20.dp,
+                    bottom = 24.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                items(
+                    items = books,
+                    key = { item -> item.id ?: 0 },
+                    contentType = { "books_list" },
+                ) { book ->
+                    BookItem(
+                        item = book,
+                        onItemClick = onItemClick,
+                    )
+                }
+            }
         }
     }
 }
+
 
 @Composable
 private fun SearchLoadingState(modifier: Modifier = Modifier) {

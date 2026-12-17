@@ -37,8 +37,4 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun onQueryChange(newQuery: String) {
         _query.value = newQuery
     }
-
-    fun loadBooks(search : String = _query.value) {
-        _query.value = search
-    }
 }
