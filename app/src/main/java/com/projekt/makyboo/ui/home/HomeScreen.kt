@@ -77,6 +77,7 @@ fun HomeScreen(
     val books by viewModel.books.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val text = stringResource(R.string.must_write)
 
     Box(
         modifier = modifier
@@ -97,7 +98,7 @@ fun HomeScreen(
                         if (query.isNotBlank()) {
                             onSearchClick(query)
                         } else {
-                            Toast.makeText(context, "Musisz coś wpisać", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
                         }
                     },
                 )
@@ -149,7 +150,7 @@ private fun HomeHeader(
             value = query,
             onValueChange = onQueryChange,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Szukaj książek lub autorów") },
+            placeholder = { Text(stringResource(R.string.book_autors_search)) },
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -185,7 +186,7 @@ private fun BookList(
         }
         books.isEmpty() -> {
             ErrorState(
-                message = "Brak książek w katalogu",
+                message = stringResource(R.string.no_books_in_catalogue),
                 modifier = modifier,
             )
         }

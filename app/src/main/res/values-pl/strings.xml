@@ -39,4 +39,8 @@
     <string name="description">Opis</string>
     <string name="theme">Tematyka</string>
     <string name="category">Kategorie</string>
+    <string name="must_write">Musisz coś wpisać</string>
+    <string name="book_autors_search">Szukaj książek lub autorów</string>
+    <string name="no_books_in_catalogue">Brak książek w katalogu</string>
+
 </resources>

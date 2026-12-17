@@ -38,4 +38,7 @@
     <string name="description">Description</string>
     <string name="theme">Theme</string>
     <string name="category">Category</string>
+    <string name="must_write">You must write something</string>
+    <string name="book_autors_search">Look for books or authors</string>
+    <string name="no_books_in_catalogue">No books in catalogue</string>
 </resources>
