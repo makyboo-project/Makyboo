@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -56,8 +57,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.projekt.makyboo.R
+import com.projekt.makyboo.data.model.BookListItem
+import com.projekt.makyboo.ui.home.BookItem
 import com.projekt.makyboo.ui.home.HomeViewModel
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -67,17 +71,17 @@ fun SearchScreen(
     modifier: Modifier = Modifier,
     query: String,
     onBack: () -> Unit,
-    viewModel: HomeViewModel = viewModel(),
+    viewModel: SearchScreenViewModel = viewModel(),
     onItemClick: (Int) -> Unit,
 ) {
     var text by remember(query) { mutableStateOf(query) }
 
     LaunchedEffect(text) {
         delay(500.milliseconds)
-        viewModel.loadBooks(text)
+        viewModel.onQueryChange(text)
     }
 
-    //val uiState by viewModel.books.collectAsStateWithLifecycle()
+    val books by viewModel.books.collectAsStateWithLifecycle()
 
     Box(
         modifier = modifier
@@ -95,7 +99,7 @@ fun SearchScreen(
                     text = text,
                     onTextChange = { text = it },
                     onBack = onBack,
-                    onSearch = { viewModel.loadBooks(text) },
+                    onSearch = { viewModel.onQueryChange(text) },
                 )
             },
         ) { innerPadding ->
@@ -105,8 +109,7 @@ fun SearchScreen(
                     .padding(innerPadding),
             ) {
                 SearchBookList(
-                    //books = uiState.books,
-                    //isLoading = uiState.isLoading,
+                    books = books,
                     onItemClick = onItemClick,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -188,8 +191,7 @@ private fun SearchHeader(
 
 @Composable
 private fun SearchBookList(
-    //books: List<BookResult>,
-    //isLoading: Boolean,
+    books: List<BookListItem>?,
     onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -204,16 +206,16 @@ private fun SearchBookList(
         ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-//        items(
-//            items = books,
-//            key = { item -> item.id ?: 0 },
-//            contentType = { "books_list" },
-//        ) { book ->
-//            BookItem(
-//                item = book,
-//                onItemClick = onItemClick,
-//            )
-//        }
+        items(
+            items = books,
+            key = { item -> item.id ?: 0 },
+            contentType = { "books_list" },
+        ) { book ->
+            BookItem(
+                item = book,
+                onItemClick = onItemClick,
+            )
+        }
     }
 }
 
