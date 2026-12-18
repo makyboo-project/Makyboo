@@ -147,12 +147,12 @@ fun BookDetailsScreen(
                         elevation = CardDefaults.cardElevation(2.dp),
                         modifier = Modifier.size(width = 120.dp, height = 180.dp)
                     ) {
-//                    SubcomposeAsyncImage(
-//                        model = cover,
-//                        contentDescription = book.title,
-//                        modifier = Modifier.fillMaxSize(),
-//                        contentScale = ContentScale.Crop
-//                    )
+                    SubcomposeAsyncImage(
+                        model = current.cov,
+                        contentDescription = book.title,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
                     }
 
                     Column(

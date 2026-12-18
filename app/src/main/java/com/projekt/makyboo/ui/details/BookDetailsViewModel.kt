@@ -4,8 +4,10 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.projekt.makyboo.MakybooApp
+import com.projekt.makyboo.data.mapper.toBookDetailsUI
 import com.projekt.makyboo.data.mapper.toSavedBookEntity
 import com.projekt.makyboo.data.model.BookDetails
+import com.projekt.makyboo.data.model.BookDetailsUi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,10 +29,18 @@ class BookDetailsViewModel(application: Application) : AndroidViewModel(applicat
         bookId.value=id
     }
 
-    val book: StateFlow<BookDetails?> = bookId
+    private val details : StateFlow<BookDetails?> = bookId
         .filterNotNull()
         .flatMapLatest { id -> bookDao.getBooksDetails(id) }
         .map { it.firstOrNull() }
+        .stateIn(
+            scope = viewModelScope,
+            initialValue = null,
+            started = SharingStarted.WhileSubscribed(5_000)
+        )
+
+    val book: StateFlow<BookDetailsUi?> = details
+        .map { it?.toBookDetailsUI() }
         .stateIn(
             scope = viewModelScope,
             initialValue = null,
@@ -47,7 +57,7 @@ class BookDetailsViewModel(application: Application) : AndroidViewModel(applicat
         )
 
     fun toggleSave(){
-        val currentId = book.value?:return
+        val currentId = details.value?:return
         viewModelScope.launch {
             if (isSaved.value) {
                 bookDao.deleteBookById(currentId.book.gutenbergId)
