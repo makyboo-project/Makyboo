@@ -6,6 +6,7 @@ import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
 import com.projekt.makyboo.data.entity.SavedBookEntity
+import com.projekt.makyboo.data.model.BookDetails
 import com.projekt.makyboo.data.model.BookListItem
 import com.projekt.makyboo.data.model.BookWithDetails
 import kotlinx.coroutines.flow.Flow
@@ -42,4 +43,11 @@ interface BookDao {
         )
     """)
     fun getBooks(query: String) : Flow<List<BookWithDetails>>
+
+    @Transaction
+    @Query("""
+        SELECT * FROM book_table
+        WHERE gutenberg_id=:bookID
+    """)
+    fun getBooksDetails(bookID: Int) : Flow<List<BookDetails>>
 }
