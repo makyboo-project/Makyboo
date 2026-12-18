@@ -148,8 +148,8 @@ fun BookDetailsScreen(
                         modifier = Modifier.size(width = 120.dp, height = 180.dp)
                     ) {
                     SubcomposeAsyncImage(
-                        model = current.cov,
-                        contentDescription = book.title,
+                        model = current.coverUrl,
+                        contentDescription = current.title,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
@@ -159,29 +159,29 @@ fun BookDetailsScreen(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-//                    Text(
-//                        text = book.title ?: "Brak tytułu",
-//                        fontSize = 20.sp,
-//                        fontWeight = FontWeight.Bold
-//                    )
+                    Text(
+                        text = current.title ?: "Brak tytułu",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
+                    )
 
-//                    Text(
-//                        text = authors,
-//                        fontSize = 14.sp,
-//                        fontWeight = FontWeight.Medium,
-//                        color = MaterialTheme.colorScheme.onSurfaceVariant
-//                    )
+                    Text(
+                        text = current.authors,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
 
-//                    if (book.languages.isNotEmpty()) {
-//                        Text(
-//                            text = "Język: ${book.languages.joinToString(", ") { it.uppercase() }}",
-//                            fontSize = 13.sp
-//                        )
-//                    }
-//
-//                    book.downloadCount?.let { count ->
-//                        DownloadCount(downloadCount = formatCount(count))
-//                    }
+                    if (current.language.isNotEmpty()) {
+                        Text(
+                            text = "Język: ${current.language.joinToString(", ") { it.uppercase() }}",
+                            fontSize = 13.sp
+                        )
+                    }
+
+                    current.downloadCount?.let { count ->
+                        DownloadCount(downloadCount = formatCount(count))
+                    }
                     }
                 }
 
@@ -251,13 +251,7 @@ fun BookDetailsScreen(
                             }
                         }
 
-//                    OutlinedButton(
-//                        onClick = { onOpenTracker(bookId, book.title ?: "Książka") },
-//                        modifier = Modifier.fillMaxWidth(),
-//                        shape = RoundedCornerShape(10.dp)
-//                    ) {
-//                        Text("Otwórz kalendarz dni")
-//                    }
+/
                     }
                 }
 
@@ -269,53 +263,53 @@ fun BookDetailsScreen(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold
                     )
-//                Text(
-//                    text = summary,
-//                    fontSize = 14.sp,
-//                    lineHeight = 20.sp
-//                )
+                Text(
+                    text = current.summary,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
+                )
                 }
 
                 //kategorie
-//            if (book.subjects.isNotEmpty()) {
-//                HorizontalDivider()
-//                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-//                    Text(
-//                        text = "Tematyka",
-//                        fontSize = 16.sp,
-//                        fontWeight = FontWeight.SemiBold
-//                    )
-//                    FlowRow(
-//                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-//                        verticalArrangement = Arrangement.spacedBy(4.dp)
-//                    ) {
-//                        book.subjects.forEach { subject ->
-//                            AssistChip(
-//                                onClick = { },
-//                                label = { Text(text = subject, fontSize = 12.sp) }
-//                            )
-//                        }
-//                    }
-//                }
-//            }
-//
-//            //bookshelvy
-//            if (book.bookshelves.isNotEmpty()) {
-//                HorizontalDivider()
-//                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-//                    Text(
-//                        text = "Kategorie",
-//                        fontSize = 16.sp,
-//                        fontWeight = FontWeight.SemiBold
-//                    )
-//                    book.bookshelves.forEach { shelf ->
-//                        Text(
-//                            text = "• $shelf",
-//                            fontSize = 13.sp
-//                        )
-//                    }
-//                }
-//            }
+            if (current.subjects.isNotEmpty()) {
+                HorizontalDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Tematyka",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        current.subjects.forEach { subject ->
+                            AssistChip(
+                                onClick = { },
+                                label = { Text(text = subject, fontSize = 12.sp) }
+                            )
+                        }
+                    }
+                }
+            }
+
+            //bookshelvy
+            if (current.bookshelves.isNotEmpty()) {
+                HorizontalDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Kategorie",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    current.bookshelves.forEach { shelf ->
+                        Text(
+                            text = "• $shelf",
+                            fontSize = 13.sp
+                        )
+                    }
+                }
+            }
 
                 Spacer(modifier = Modifier.height(16.dp))
             }
