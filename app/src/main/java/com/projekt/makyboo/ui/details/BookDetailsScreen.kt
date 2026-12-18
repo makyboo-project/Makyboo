@@ -59,7 +59,6 @@ import com.projekt.makyboo.ui.home.formatCount
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun BookDetailsScreen(
     bookId: Int,
@@ -69,12 +68,10 @@ fun BookDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: BookDetailsViewModel = viewModel()
 ) {
-    //val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val uiState by viewModel.book.collectAsStateWithLifecycle()
+    val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-
-    //val dao = remember { MakybooDatabase.getInstance(context).savedBookDao() }
-    //val isBookSaved by dao.isBookSaved(bookId).collectAsStateWithLifecycle(initialValue = false)
 
     val storage = remember { ReadingTrackerStorage(context) }
     var readDays by remember(bookId) { mutableStateOf(storage.getReadDays(bookId)) }
@@ -117,56 +114,51 @@ fun BookDetailsScreen(
             )
         }
     ) { innerPadding ->
-        //val book = uiState.book!!
-        val unknownArtist = stringResource(R.string.unknown_artist)
-        val today = LocalDate.now()
-        val isTodayChecked = readDays.contains(today)
+        val current = uiState
 
-//        val authors = if (book.authors.isEmpty()) {
-//            unknownArtist
-//        } else {
-//            book.authors.joinToString("\n") {
-//                val name = (it.name ?: unknownArtist).split(", ").reversed().joinToString(" ")
-//                val years = if (it.birthYear != null || it.deathYear != null) {
-//                    " (${it.birthYear ?: "?"}-${it.deathYear ?: "?"})"
-//                } else ""
-//                "$name$years"
-//            }
-//        }
-
-//        val summary = book.summaries.firstOrNull()
-//            ?: stringResource(R.string.no_description_available)
-//        val cover = book.formats?.imageJpeg ?: ""
-
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+        if (current == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center
             ) {
-                Card(
-                    shape = RoundedCornerShape(12.dp),
-                    elevation = CardDefaults.cardElevation(2.dp),
-                    modifier = Modifier.size(width = 120.dp, height = 180.dp)
+                CircularProgressIndicator()
+            }
+        } else {
+            val unknownArtist = stringResource(R.string.unknown_artist)
+            val today = LocalDate.now()
+            val isTodayChecked = readDays.contains(today)
+
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
+                    Card(
+                        shape = RoundedCornerShape(12.dp),
+                        elevation = CardDefaults.cardElevation(2.dp),
+                        modifier = Modifier.size(width = 120.dp, height = 180.dp)
+                    ) {
 //                    SubcomposeAsyncImage(
 //                        model = cover,
 //                        contentDescription = book.title,
 //                        modifier = Modifier.fillMaxSize(),
 //                        contentScale = ContentScale.Crop
 //                    )
-                }
+                    }
 
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
 //                    Text(
 //                        text = book.title ?: "Brak tytułu",
 //                        fontSize = 20.sp,
@@ -190,92 +182,74 @@ fun BookDetailsScreen(
 //                    book.downloadCount?.let { count ->
 //                        DownloadCount(downloadCount = formatCount(count))
 //                    }
+                    }
                 }
-            }
 
-            //zapisywanie do bazy
-            if (false) {
-                OutlinedButton(
-                    onClick = {
-                        scope.launch {
-                            //dao.deleteBookById(bookId)
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(stringResource(R.string.database_saved))
-                }
-            } else {
-                Button(
-                    onClick = {
-                        scope.launch {
-//                            dao.insertBook(
-//                                SavedBookEntity(
-//                                    id = bookId,
-//                                    title = book.title ?: "Brak tytułu",
-//                                    authors = authors.replace("\n", ", "),
-//                                    coverUrl = cover,
-//                                    summary = summary,
-//                                    languages = book.languages.joinToString(", "),
-//                                    downloadCount = book.downloadCount ?: 0
-//                                )
-//                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(stringResource(R.string.database_saved_book))
-                }
-            }
-
-            Card(
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
+                //zapisywanie do bazy
+                if (isSaved) {
+                    OutlinedButton(
+                        onClick = viewModel::toggleSave,
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text(
-                            text = stringResource(R.string.reading_tracker),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Text(
-                            text = "${stringResource(R.string.days_with_book)}: ${readDays.size}",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        Text(stringResource(R.string.database_saved))
                     }
+                } else {
+                    Button(
+                        onClick = viewModel::toggleSave,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(stringResource(R.string.database_saved_book))
+                    }
+                }
 
-                    if (isTodayChecked) {
-                        OutlinedButton(
-                            onClick = { readDays = storage.toggleDay(bookId, today) },
+                Card(
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp)
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(stringResource(R.string.read_today))
+                            Text(
+                                text = stringResource(R.string.reading_tracker),
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "${stringResource(R.string.days_with_book)}: ${readDays.size}",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         }
-                    } else {
-                        Button(
-                            onClick = { readDays = storage.toggleDay(bookId, today) },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Text(stringResource(R.string.mark_today_reading))
+
+                        if (isTodayChecked) {
+                            OutlinedButton(
+                                onClick = { readDays = storage.toggleDay(bookId, today) },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text(stringResource(R.string.read_today))
+                            }
+                        } else {
+                            Button(
+                                onClick = { readDays = storage.toggleDay(bookId, today) },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text(stringResource(R.string.mark_today_reading))
+                            }
                         }
-                    }
 
 //                    OutlinedButton(
 //                        onClick = { onOpenTracker(bookId, book.title ?: "Książka") },
@@ -284,25 +258,25 @@ fun BookDetailsScreen(
 //                    ) {
 //                        Text("Otwórz kalendarz dni")
 //                    }
+                    }
                 }
-            }
 
-            HorizontalDivider()
+                HorizontalDivider()
 
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = stringResource(R.string.description),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = stringResource(R.string.description),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
 //                Text(
 //                    text = summary,
 //                    fontSize = 14.sp,
 //                    lineHeight = 20.sp
 //                )
-            }
+                }
 
-            //kategorie
+                //kategorie
 //            if (book.subjects.isNotEmpty()) {
 //                HorizontalDivider()
 //                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -343,7 +317,8 @@ fun BookDetailsScreen(
 //                }
 //            }
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 }
