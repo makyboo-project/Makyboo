@@ -21,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -36,18 +37,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.projekt.makyboo.R
 import com.projekt.makyboo.tracker.ReadingTrackerStorage
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReadingTrackerScreen(
     bookId: Int,
@@ -74,7 +77,7 @@ fun ReadingTrackerScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Tracker czytania", fontSize = 18.sp)
+                        Text(text =  stringResource(R.string.reading_tracker), fontSize = 18.sp)
                         Text(
                             text = bookTitle,
                             fontSize = 12.sp,
@@ -86,7 +89,10 @@ fun ReadingTrackerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Text(text = "←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Icon(
+                            contentDescription = null,
+                            painter = painterResource(R.drawable.ic_arrow_left),
+                        )
                     }
                 }
             )
@@ -106,13 +112,13 @@ fun ReadingTrackerScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 StatCard(
-                    title = "Łącznie dni",
+                    title = stringResource(R.string.days_total),
                     value = "${readDays.size}",
                     modifier = Modifier.weight(1f)
                 )
                 StatCard(
-                    title = "Aktualna seria",
-                    value = "$streak dni",
+                    title = stringResource(R.string.current_streak),
+                    value = "$streak ${stringResource(R.string.days)}",
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -124,7 +130,7 @@ fun ReadingTrackerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("✓ Dzisiejsze czytanie zaznaczone (kliknij, aby cofnąć)")
+                    Text(stringResource(R.string.daily_reading_marked))
                 }
             } else {
                 Button(
@@ -132,7 +138,7 @@ fun ReadingTrackerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Zaznacz dzisiejsze czytanie")
+                    Text(stringResource(R.string.daily_reading_mark))
                 }
             }
 
@@ -149,7 +155,10 @@ fun ReadingTrackerScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = { currentMonth = currentMonth.minusMonths(1) }) {
-                            Text("<", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Icon(
+                                contentDescription = null,
+                                painter = painterResource(R.drawable.ic_arrow_tracker_left),
+                            )
                         }
                         Text(
                             text = currentMonth.format(monthFormatter)
@@ -158,7 +167,10 @@ fun ReadingTrackerScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                         IconButton(onClick = { currentMonth = currentMonth.plusMonths(1) }) {
-                            Text(">", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Icon(
+                                contentDescription = null,
+                                painter = painterResource(R.drawable.ic_arrow_right_tracker),
+                            )
                         }
                     }
 
@@ -243,7 +255,7 @@ fun ReadingTrackerScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Kliknij dowolny dzień w kalendarzu, aby oznaczyć lub odznaczyć czytanie.",
+                        text = stringResource(R.string.calendar_mark),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -255,7 +267,7 @@ fun ReadingTrackerScreen(
                 val sortedDates = readDays.sortedDescending()
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Ostatnie sesje czytania:",
+                        text = stringResource(R.string.last_session),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold
                     )
