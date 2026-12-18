@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.projekt.makyboo.MakybooApp
+import com.projekt.makyboo.data.mapper.toSavedBookEntity
 import com.projekt.makyboo.data.model.BookDetails
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,9 +50,9 @@ class BookDetailsViewModel(application: Application) : AndroidViewModel(applicat
         val currentId = book.value?:return
         viewModelScope.launch {
             if (isSaved.value) {
-                bookDao.deleteBookById()
+                bookDao.deleteBookById(currentId.book.gutenbergId)
             }else {
-                bookDao.insertBook()
+                bookDao.insertBook(currentId.toSavedBookEntity())
             }
         }
     }
