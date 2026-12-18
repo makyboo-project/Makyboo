@@ -22,6 +22,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -41,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,7 +73,6 @@ fun BookDetailsScreen(
     val uiState by viewModel.book.collectAsStateWithLifecycle()
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
     val storage = remember { ReadingTrackerStorage(context) }
     var readDays by remember(bookId) { mutableStateOf(storage.getReadDays(bookId)) }
@@ -99,10 +100,9 @@ fun BookDetailsScreen(
                 title = { Text(stringResource(R.string.book_details)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Text(
-                            text = "←",
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold
+                        Icon(
+                            contentDescription = stringResource(R.string.back),
+                            painter = painterResource(R.drawable.ic_arrow_left)
                         )
                     }
                 },
@@ -126,7 +126,6 @@ fun BookDetailsScreen(
                 CircularProgressIndicator()
             }
         } else {
-            val unknownArtist = stringResource(R.string.unknown_artist)
             val today = LocalDate.now()
             val isTodayChecked = readDays.contains(today)
 
@@ -138,6 +137,8 @@ fun BookDetailsScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                val unknownArtist = stringResource(R.string.unknown_artist)
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -147,45 +148,44 @@ fun BookDetailsScreen(
                         elevation = CardDefaults.cardElevation(2.dp),
                         modifier = Modifier.size(width = 120.dp, height = 180.dp)
                     ) {
-                    SubcomposeAsyncImage(
-                        model = current.coverUrl,
-                        contentDescription = current.title,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
+                        SubcomposeAsyncImage(
+                            model = current.coverUrl,
+                            contentDescription = current.title,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
                     }
 
                     Column(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                    Text(
-                        text = current.title ?: "Brak tytułu",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Text(
-                        text = current.authors,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    if (current.language.isNotEmpty()) {
                         Text(
-                            text = "Język: ${current.language.joinToString(", ") { it.uppercase() }}",
-                            fontSize = 13.sp
+                            text = current.title ?: stringResource(R.string.book_no_title),
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold
                         )
-                    }
 
-                    current.downloadCount?.let { count ->
-                        DownloadCount(downloadCount = formatCount(count))
-                    }
+                        Text(
+                            text = current.authors
+                                .ifEmpty { listOf(unknownArtist) }
+                                .joinToString("\n"),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        if (current.language.isNotEmpty()) {
+                            Text(
+                                text = "${stringResource(R.string.language)}: ${current.language.joinToString(", ") { it.uppercase() }}",
+                                fontSize = 13.sp
+                            )
+                        }
+
+                        DownloadCount(downloadCount = formatCount(current.downloadCount))
                     }
                 }
 
-                //zapisywanie do bazy
                 if (isSaved) {
                     OutlinedButton(
                         onClick = viewModel::toggleSave,
@@ -251,7 +251,14 @@ fun BookDetailsScreen(
                             }
                         }
 
-/
+                        val bookText = stringResource(R.string.book)
+                        OutlinedButton(
+                            onClick = { onOpenTracker(bookId, current.title ?: bookText) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp)
+                        ) {
+                            Text(stringResource(R.string.open_calendar))
+                        }
                     }
                 }
 
@@ -263,53 +270,51 @@ fun BookDetailsScreen(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold
                     )
-                Text(
-                    text = current.summary,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp
-                )
+                    Text(
+                        text = current.summary.orEmpty(),
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp
+                    )
                 }
 
-                //kategorie
-            if (current.subjects.isNotEmpty()) {
-                HorizontalDivider()
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "Tematyka",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        current.subjects.forEach { subject ->
-                            AssistChip(
-                                onClick = { },
-                                label = { Text(text = subject, fontSize = 12.sp) }
+                if (current.subjects.isNotEmpty()) {
+                    HorizontalDivider()
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.theme),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            current.subjects.forEach { subject ->
+                                AssistChip(
+                                    onClick = { },
+                                    label = { Text(text = subject, fontSize = 12.sp) }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                if (current.bookshelves.isNotEmpty()) {
+                    HorizontalDivider()
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = stringResource(R.string.category),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        current.bookshelves.forEach { shelf ->
+                            Text(
+                                text = "• $shelf",
+                                fontSize = 13.sp
                             )
                         }
                     }
                 }
-            }
-
-            //bookshelvy
-            if (current.bookshelves.isNotEmpty()) {
-                HorizontalDivider()
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        text = "Kategorie",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    current.bookshelves.forEach { shelf ->
-                        Text(
-                            text = "• $shelf",
-                            fontSize = 13.sp
-                        )
-                    }
-                }
-            }
 
                 Spacer(modifier = Modifier.height(16.dp))
             }

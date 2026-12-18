@@ -204,7 +204,7 @@ private fun BookList(
             ) {
                 items(
                     items = books,
-                    key = { item -> item.id ?: 0 },
+                    key = { item -> item.id },
                     contentType = { "books_list" },
                 ) { book ->
                     BookItem(

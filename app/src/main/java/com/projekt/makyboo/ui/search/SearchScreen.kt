@@ -142,7 +142,7 @@ private fun SearchHeader(
             ) {
                 Icon(
                     contentDescription = null,
-                    painter = painterResource(R.drawable.ic_arrow_back),
+                    painter = painterResource(R.drawable.ic_arrow_left),
                 )
             }
 

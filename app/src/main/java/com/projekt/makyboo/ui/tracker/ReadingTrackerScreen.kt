@@ -21,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -49,7 +51,6 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReadingTrackerScreen(
     bookId: Int,
@@ -88,7 +89,10 @@ fun ReadingTrackerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Text(text = "←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Icon(
+                            contentDescription = null,
+                            painter = painterResource(R.drawable.ic_arrow_left),
+                        )
                     }
                 }
             )
@@ -114,7 +118,7 @@ fun ReadingTrackerScreen(
                 )
                 StatCard(
                     title = stringResource(R.string.current_streak),
-                    value = "$streak dni",
+                    value = "$streak ${stringResource(R.string.days)}",
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -151,7 +155,10 @@ fun ReadingTrackerScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = { currentMonth = currentMonth.minusMonths(1) }) {
-                            Text("<", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Icon(
+                                contentDescription = null,
+                                painter = painterResource(R.drawable.ic_arrow_tracker_left),
+                            )
                         }
                         Text(
                             text = currentMonth.format(monthFormatter)
@@ -160,7 +167,10 @@ fun ReadingTrackerScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                         IconButton(onClick = { currentMonth = currentMonth.plusMonths(1) }) {
-                            Text(">", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Icon(
+                                contentDescription = null,
+                                painter = painterResource(R.drawable.ic_arrow_right_tracker),
+                            )
                         }
                     }
 
