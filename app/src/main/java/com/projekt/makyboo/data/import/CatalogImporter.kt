@@ -26,10 +26,10 @@ class CatalogImporter(
 
     suspend fun import(
         limit : Int = 0,
+        total : Int = 0,
         onProgress : suspend (done : Int, total : Int) -> Unit = { _, _ -> }
     ) {
         var done = 0
-        val total = if (limit > 0) limit else countLines()
         val batch = ArrayList<CatalogBookDto>(BATCH_SIZE)
 
         openCatalog().use { reader ->
@@ -160,25 +160,8 @@ class CatalogImporter(
     private fun openCatalog() : BufferedReader =
         GZIPInputStream(context.assets.open(ASSET_NAME)).bufferedReader(Charsets.UTF_8)
 
-    private fun countLines() : Int {
-        var count = 0
-        openCatalog().use { reader ->
-            val buffer = CharArray(BUFFER_SIZE)
-            while (true) {
-                val read = reader.read(buffer)
-                if (read < 0) break
-                for (index in 0 until read) {
-                    if (buffer[index] == '\n') count++
-                }
-            }
-        }
-
-        return count
-    }
-
     private companion object {
         const val ASSET_NAME = "catalog.jsonl.gzip"
-        const val BATCH_SIZE = 500
-        const val BUFFER_SIZE = 1 shl 16
+        const val BATCH_SIZE = 2_000
     }
 }

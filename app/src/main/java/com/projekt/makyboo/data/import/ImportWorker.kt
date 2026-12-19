@@ -23,15 +23,14 @@ class ImportWorker(
 
         goForeground(done = 0, total = expected)
 
-        var lastNotificationAt = 0L
+        var lastUpdateAt = 0L
         return try {
             CatalogImporter(applicationContext, app.container.database)
-                .import(limit = limit) { done, total ->
-                    setProgress(workDataOf(KEY_DONE to done, KEY_TOTAL to total))
-
+                .import(limit = limit, total = expected) { done, total ->
                     val now = SystemClock.elapsedRealtime()
-                    if (now - lastNotificationAt >= NOTIFICATION_INTERVAL_MS) {
-                        lastNotificationAt = now
+                    if (now - lastUpdateAt >= UPDATE_INTERVAL_MS) {
+                        lastUpdateAt = now
+                        setProgress(workDataOf(KEY_DONE to done, KEY_TOTAL to total))
                         goForeground(done, total)
                     }
                 }
@@ -77,6 +76,6 @@ class ImportWorker(
         const val KEY_EXPECTED = "expected"
 
         private const val TAG = "MakybooImport"
-        private const val NOTIFICATION_INTERVAL_MS = 500L
+        private const val UPDATE_INTERVAL_MS = 500L
     }
 }
