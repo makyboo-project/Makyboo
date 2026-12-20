@@ -3,7 +3,6 @@ package com.projekt.makyboo.ui.details
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +19,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,12 +50,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.SubcomposeAsyncImage
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.rememberLottieComposition
 import com.projekt.makyboo.R
-import com.projekt.makyboo.data.entity.SavedBookEntity
+import com.projekt.makyboo.animacje.AnimacjeLottie
 import com.projekt.makyboo.tracker.ReadingTrackerStorage
 import com.projekt.makyboo.ui.home.DownloadCount
 import com.projekt.makyboo.ui.home.formatCount
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 @Composable
@@ -185,6 +185,8 @@ fun BookDetailsScreen(
                         DownloadCount(downloadCount = formatCount(current.downloadCount))
                     }
                 }
+
+                AnimacjeLottie()
 
                 if (isSaved) {
                     OutlinedButton(
