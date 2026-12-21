@@ -1,5 +1,6 @@
 package com.projekt.makyboo.animacje
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.OutlinedButton
@@ -15,8 +16,10 @@ import com.projekt.makyboo.R
 
 @Composable
 fun AnimacjeLottie(modifier: Modifier = Modifier) {
+    val icon = if (isSystemInDarkTheme()) R.raw.sluchawki_j_m else R.raw.sluchawki_c_m
+
     val composition by rememberLottieComposition(
-        LottieCompositionSpec.RawRes(R.raw.sluchawki2))
+        LottieCompositionSpec.RawRes(icon))
 
     OutlinedButton(onClick = {}) {
         Row() {
