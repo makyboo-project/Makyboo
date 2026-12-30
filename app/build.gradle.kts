@@ -74,7 +74,12 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.lottie)
+
+    implementation(libs.compottie)
+    implementation(libs.compottie.lite)
+    implementation(libs.compottie.dot)
+    implementation(libs.compottie.network)
+    implementation(libs.compottie.resources)
 
     testImplementation(libs.junit)
 
